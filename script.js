@@ -273,11 +273,11 @@ function viewLogin() {
         <p class="nx-muted small mb-4">Acesse seu painel Nexo CRM.</p>
         <form id="form-login" novalidate>
           <div class="mb-3">
-            <label class="form-label small">E-mail</label>
+            <label class="form-label small" for="login-email">E-mail</label>
             <input type="email" class="form-control nx-input" id="login-email" value="${esc(emailLembrado)}" required>
           </div>
           <div class="mb-3">
-            <label class="form-label small">Senha</label>
+            <label class="form-label small" for="login-senha">Senha</label>
             <input type="password" class="form-control nx-input" id="login-senha" required minlength="6">
           </div>
           <div class="form-check mb-3">
@@ -331,15 +331,15 @@ function viewRegistro() {
         <p class="nx-muted small mb-4">Comece a organizar sua carteira de clientes.</p>
         <form id="form-registro" novalidate>
           <div class="mb-3">
-            <label class="form-label small">Nome completo</label>
+            <label class="form-label small" for="reg-nome">Nome completo</label>
             <input type="text" class="form-control nx-input" id="reg-nome" required>
           </div>
           <div class="mb-3">
-            <label class="form-label small">E-mail</label>
+            <label class="form-label small" for="reg-email">E-mail</label>
             <input type="email" class="form-control nx-input" id="reg-email" required>
           </div>
           <div class="mb-3">
-            <label class="form-label small">Senha</label>
+            <label class="form-label small" for="reg-senha">Senha</label>
             <input type="password" class="form-control nx-input" id="reg-senha" minlength="6" required>
           </div>
           <button type="submit" class="btn nx-btn-accent w-100">Cadastrar</button>
