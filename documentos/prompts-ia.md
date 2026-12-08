@@ -60,8 +60,9 @@ Cada correção foi testada no navegador antes do commit. As tarefas do resto da
 > Gustavo Grobe, Joao Vitor, Igor Jesus, Joao Vitor, Guilherme Silva Santos
 > inclui o nome dos guri na descrição do repositorio
 > trabalho academico (...professor, instituição)
+> tira o joao vitor pfv
 
-**Resposta (resumo):** a IA incluiu os nomes da equipe, a instituição e o professor na descrição do repositório e no README.
+**Resposta (resumo):** a IA incluiu os nomes da equipe, a instituição e o professor na descrição do repositório e no README. A pedido, tirou o João Vitor da lista da equipe.
 
 ---
 

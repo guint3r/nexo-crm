@@ -6,7 +6,7 @@ Template funcional de CRM feito em HTML, CSS e JavaScript (jQuery + Bootstrap 5)
 
 Trabalho acadêmico do curso de **Ciência da Computação** do **Centro Universitário Facvest (UNIFACVEST)**, Lages/SC, sob orientação do **Prof. Willen Leolatto**. A **fase 1** é o Trabalho 1. A **fase 2** é a evolução feita pela equipe (ver abaixo).
 
-**Equipe:** Guilherme da Silva Santos · Gustavo Grobe · Igor Jesus · João Vitor · João Vitor
+**Equipe:** Guilherme da Silva Santos · Gustavo Grobe · Igor Jesus
 
 **Agradecimento:** ao Prof. Willen Leolatto, pelo feedback da fase 1 e pelas orientações sobre versionamento, documentação e uso responsável de IA, que guiaram esta evolução.
 

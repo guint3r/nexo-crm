@@ -50,7 +50,7 @@ Todas as correções foram testadas no navegador (Chrome, servidor local):
 | Quem | O quê |
 |------|-------|
 | Gui | Levantamento inicial, correções 1 a 4, README e esta documentação |
-| Gustavo Grobe, Igor Jesus, João Vitor | Issues #1, #2 e #3 (cada um commita a sua parte) |
+| Gustavo Grobe e Igor Jesus | Issues #1, #2 e #3 (cada um commita a sua parte) |
 | Todos | Revisão final e envio |
 
 ## Decisões e consenso da equipe
