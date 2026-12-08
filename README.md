@@ -30,6 +30,7 @@ O Live Server do VS Code também serve.
 - Login com senha em hash SHA-256 e opção "lembrar e-mail" (cookie de 30 dias)
 - Sessão no sessionStorage com expiração de 30 minutos e contador na tela
 - Painel do admin: lista os usuários, mostra totais e exclui com confirmação
+- Tema claro/escuro com botão no menu, salvo em cookie por 1 ano
 
 ## Fase 2: o que mudou
 
@@ -39,9 +40,9 @@ O Live Server do VS Code também serve.
 | 2 | Bug fix | Escape de HTML contra XSS no dashboard, no admin e no menu | Gui |
 | 3 | Melhoria | Confirmação antes de excluir usuário | Gui |
 | 4 | Melhoria | Senha em hash SHA-256 em vez de Base64 | Gui |
-| 5 | Bug fix | Menu atualiza ao sair estando na home ([#1](../../issues/1)) | Equipe (Issue) |
-| 6 | Feature | Tema escuro com botão no menu ([#2](../../issues/2)) | Equipe (Issue) |
-| 7 | Melhoria | Acessibilidade dos formulários e do menu ([#3](../../issues/3)) | Equipe (Issue) |
+| 5 | Bug fix | Menu atualiza ao sair estando na home ([#1](../../issues/1)) | Gui |
+| 6 | Feature | Tema escuro com botão no menu ([#2](../../issues/2)) | Gui |
+| 7 | Melhoria | Acessibilidade dos formulários e do menu ([#3](../../issues/3)) | Gui |
 
 O porquê de cada uma, como foi achada e testada está em [`documentos/MELHORIAS.md`](documentos/MELHORIAS.md).
 

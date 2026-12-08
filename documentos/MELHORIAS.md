@@ -7,7 +7,7 @@ Pegamos a versão do Trabalho 1 (primeiro commit) e fizemos duas coisas:
 1. **Leitura do código:** os 3 arquivos (`index.html`, `styles.css`, `script.js`), procurando dado do usuário indo direto pro HTML, validação faltando e funcionalidade pela metade.
 2. **Teste no navegador:** com servidor local, tentamos quebrar o sistema: cadastro vazio, nome com HTML, sessão forjada no DevTools e Sair em telas diferentes.
 
-Cada problema confirmado virou uma correção com commit próprio (Gui) ou uma Issue no GitHub (resto da equipe).
+Cada problema confirmado virou uma correção com commit próprio. As três últimas foram abertas antes como Issues no GitHub, com passo a passo, e os commits fecham essas Issues.
 
 ## Correções e melhorias
 
@@ -33,8 +33,25 @@ Cada problema confirmado virou uma correção com commit próprio (Gui) ou uma I
 - **Correção:** a senha agora é salva como hash SHA-256 (`crypto.subtle.digest`). As contas antigas em Base64 continuam entrando e são convertidas pro hash no primeiro login certo.
 - **Por quê:** hash é de mão única. Dá pra comparar, mas não dá pra voltar pra senha. Sem backend isso não deixa o sistema seguro (ver limitações no README), mas tira a senha do usuário de exposição.
 
-### 5 a 7. Tarefas do resto da equipe
-Estão nas Issues [#1](../../../issues/1) (bug do Sair), [#2](../../../issues/2) (tema escuro) e [#3](../../../issues/3) (acessibilidade), com causa, passo a passo e critério de pronto. Os commits fecham as Issues.
+### 5. Sair na página inicial não atualizava o menu (bug fix, Issue #1)
+- **Problema:** estando em `#/` (depois de recarregar a página), o Sair encerrava a sessão, mas o menu continuava mostrando "Painel / Sair".
+- **Causa:** `navegar('#/')` não muda nada se o hash já é `#/`, então o `hashchange` não dispara e o `roteador()` não roda.
+- **Correção:** se já está na home, o botão chama o `roteador()` direto.
+
+### 6. Tema escuro (feature nova, Issue #2)
+- **Problema:** o código lia o cookie `nexo_tema`, mas não tinha botão nem CSS. A feature estava pela metade.
+- **Correção:** um botão lua/sol no menu salva a preferência no cookie por 1 ano. No CSS, os cards passaram a usar `var(--nx-card)` e o bloco `[data-tema="escuro"]` troca só as variáveis de cor. Também ligamos o tema escuro nativo do Bootstrap 5.3 (`data-bs-theme`), que cuida de inputs e tabelas.
+- **Por quê:** completa um requisito que já estava no código (cookie de preferência) e é a parte "nova" da evolução.
+
+### 7. Acessibilidade (melhoria, Issue #3)
+- **Problema:** os labels de login e cadastro não tinham `for`, e o botão hambúrguer não tinha nome acessível.
+- **Correção:** `for` em todos os labels e `aria-label="Abrir menu"` no botão.
+- **Por quê:** com isso o leitor de tela anuncia o campo certo, e clicar no texto foca o input.
+
+### 8. Navegador usando CSS velho do cache (bug fix)
+- **Problema:** no teste do tema escuro, o navegador carregou o `styles.css` antigo do cache e o tema parecia quebrado.
+- **Correção:** versionar os links no `index.html` (`styles.css?v=2` e `script.js?v=2`).
+- **Por quê:** quem já tinha aberto o site também ficaria com a versão velha. A cada versão nova, sobe o número.
 
 ## Como testamos
 
@@ -44,13 +61,16 @@ Todas as correções foram testadas no navegador (Chrome, servidor local):
 - O admin entra com `admin123`, que agora está em hash, e senha errada é barrada
 - Uma conta antiga em Base64 entra e é convertida pro hash
 - Ao excluir, cancelar mantém o usuário e confirmar remove
+- Sair na home, depois de recarregar a página, volta o menu pro estado deslogado
+- Os labels apontam pros campos certos (5 de 5) e o botão do menu tem `aria-label`
+- O tema escuro alterna, troca o ícone, grava o cookie e fica legível a 360 px (login e painel admin)
 
 ## Divisão de tarefas
 
 | Quem | O quê |
 |------|-------|
-| Gui | Levantamento inicial, correções 1 a 4, README e esta documentação |
-| Gustavo Grobe e Igor Jesus | Issues #1, #2 e #3 (cada um commita a sua parte) |
+| Gui | Levantamento, correções 1 a 8, README e esta documentação (com apoio de IA) |
+| Gustavo Grobe e Igor Jesus | [preencher: o que cada um fez] |
 | Todos | Revisão final e envio |
 
 ## Decisões e consenso da equipe

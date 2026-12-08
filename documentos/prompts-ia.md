@@ -64,10 +64,19 @@ Cada correção foi testada no navegador antes do commit. As tarefas do resto da
 
 **Resposta (resumo):** a IA incluiu os nomes da equipe, a instituição e o professor na descrição do repositório e no README. A pedido, tirou o João Vitor da lista da equipe.
 
+## 5. Fechar as tarefas restantes
+
+**Demanda:**
+> n tenho os usuario mano
+> so altera e boas
+
+**Resposta (resumo):** sem os usuários do GitHub do resto da equipe não dava pra dar acesso ao repositório. Então a IA fez ela mesma as três tarefas das Issues: o bug do Sair (#1), a acessibilidade (#3) e o tema escuro (#2), cada uma no seu commit. Testou tudo no navegador, inclusive a tela de 360 px no tema escuro, e atualizou esta documentação.
+
 ---
 
 ## Onde a IA errou ou precisou de ajuste
 
 - **Bug do Sair:** a IA suspeitou do bug lendo o código, mas o primeiro teste passou. Foi por acaso: o contador de sessão, que ainda rodava de uma tela anterior, redesenhou o menu. O bug só se confirmou num segundo teste, recarregando a página antes de clicar em Sair. **Lição:** o teste tem que reproduzir o cenário exato, senão um efeito colateral esconde o bug.
+- **Cache do navegador:** no teste do tema escuro, o navegador usou o `styles.css` antigo do cache e o tema parecia não funcionar. A IA confirmou a causa comparando o arquivo do servidor com o que a página tinha carregado, e versionou os links (`?v=2`). **Lição:** antes de mexer no código, conferir se o navegador está mesmo rodando a versão nova.
 - **Preview do arquivo:** abrir o `index.html` direto como arquivo não liberava o localStorage, então foi preciso um servidor local. Por isso o README manda rodar com servidor.
 - **Repositório da fase 1:** a IA não encontrou o repositório do Trabalho 1, nem no PC nem no GitHub. Criamos um novo, com a versão base como primeiro commit, pra a evolução ficar visível no histórico.
