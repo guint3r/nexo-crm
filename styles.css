@@ -14,6 +14,7 @@
   --nx-fog:      #F5F6FA;
   --nx-mist:     #8D93A6;
   --nx-line:     #E3E6EF;
+  --nx-card:     #FFFFFF;
 
   --nx-font-display: 'Sora', sans-serif;
   --nx-font-body: 'Inter', sans-serif;
@@ -120,7 +121,7 @@ a{ text-decoration: none; }
 .nx-muted{ color: var(--nx-mist); }
 
 .nx-feature-card{
-  background:#fff; border: 1px solid var(--nx-line); border-radius: var(--nx-radius);
+  background: var(--nx-card); border: 1px solid var(--nx-line); border-radius: var(--nx-radius);
   padding: 1.6rem; height: 100%;
 }
 .nx-feature-icon{
@@ -135,7 +136,7 @@ a{ text-decoration: none; }
   padding: 3rem 1rem; background: var(--nx-fog);
 }
 .nx-auth-card{
-  width: 100%; max-width: 420px; background:#fff; border-radius: 18px;
+  width: 100%; max-width: 420px; background: var(--nx-card); border-radius: 18px;
   box-shadow: var(--nx-shadow); padding: 2.2rem; border: 1px solid var(--nx-line);
 }
 .nx-auth-card h2{ font-weight: 800; font-size: 1.5rem; }
@@ -169,14 +170,14 @@ a{ text-decoration: none; }
 .nx-content{ flex:1; padding: 2rem; min-width:0; }
 
 .nx-stat-card{
-  background:#fff; border-radius: var(--nx-radius); border:1px solid var(--nx-line);
+  background: var(--nx-card); border-radius: var(--nx-radius); border:1px solid var(--nx-line);
   padding: 1.3rem; box-shadow: var(--nx-shadow);
 }
 .nx-stat-card .val{ font-family: var(--nx-font-mono); font-size: 1.8rem; font-weight:700; }
 .nx-stat-card .lbl{ color: var(--nx-mist); font-size: .82rem; }
 
 .nx-panel{
-  background:#fff; border-radius: var(--nx-radius); border:1px solid var(--nx-line);
+  background: var(--nx-card); border-radius: var(--nx-radius); border:1px solid var(--nx-line);
   padding: 1.5rem;
 }
 .nx-table thead th{
@@ -202,6 +203,21 @@ a{ text-decoration: none; }
 
 /* toast */
 .toast{ background: var(--nx-navy-900); color:#fff; }
+
+/* ================= TEMA ESCURO (cookie nexo_tema) =================
+   O JS põe data-tema="escuro" e data-bs-theme="dark" no <html>.
+   Aqui trocamos só as variáveis: os componentes já usam var(--nx-*). */
+.nx-table{ --bs-table-bg: transparent; }
+[data-tema="escuro"]{
+  --nx-fog:  #0B1426;
+  --nx-ink:  #E6E9F2;
+  --nx-card: #16213E;
+  --nx-line: #26345A;
+  --nx-mist: #9AA3BC;
+}
+[data-tema="escuro"] .nx-panel .text-dark{ color: var(--nx-ink) !important; }
+[data-tema="escuro"] .nx-input{ background: var(--nx-navy-900); color: var(--nx-ink); }
+#btn-tema{ border: 0; background: transparent; font-size: 1.05rem; }
 
 /* ================= RESPONSIVIDADE ================= */
 @media (max-width: 991.98px){
