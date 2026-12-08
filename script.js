@@ -56,6 +56,19 @@ function esc(texto) {
   ));
 }
 
+/* --------------------------- Hash de senha ------------------------------- */
+// Antes a senha era salva em Base64, que qualquer um reverte com atob().
+// SHA-256 é de mão única: dá pra comparar, mas não dá pra voltar pra senha.
+async function hashSenha(senha) {
+  const bytes = new TextEncoder().encode(senha);
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+// Formato antigo (Base64), só pra aceitar contas criadas antes desta versão
+function base64Antigo(senha) {
+  try { return btoa(senha); } catch (e) { return null; }
+}
+
 /* --------------------------- "Banco de dados" ---------------------------- */
 function getUsers() {
   return JSON.parse(localStorage.getItem(DB_KEY) || '[]');
@@ -73,7 +86,7 @@ function seedDatabase() {
         id: 1,
         nome: 'Administrador',
         email: 'admin@nexo.com',
-        senha: btoa('admin123'),
+        senha: '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9', // SHA-256 de "admin123"
         role: 'admin',
         criadoEm: new Date().toISOString()
       }
@@ -281,18 +294,22 @@ function viewLogin() {
     </div>
   `);
 
-  $('#form-login').on('submit', function (e) {
+  $('#form-login').on('submit', async function (e) {
     e.preventDefault();
     const email = $('#login-email').val().trim().toLowerCase();
     const senha = $('#login-senha').val();
     const lembrar = $('#login-lembrar').is(':checked');
     if (!email || !senha) { mostrarToast('Preencha e-mail e senha.'); return; }
 
-    const usuario = getUsers().find(u => u.email === email && u.senha === btoa(senha));
+    const hash = await hashSenha(senha);
+    const users = getUsers();
+    const usuario = users.find(u => u.email === email && (u.senha === hash || u.senha === base64Antigo(senha)));
     if (!usuario) {
       mostrarToast('E-mail ou senha inválidos.');
       return;
     }
+    // Conta antiga (Base64): aproveita o login certo pra trocar pelo hash
+    if (usuario.senha !== hash) { usuario.senha = hash; saveUsers(users); }
 
     // Cookie: dado NÃO sensível (apenas o e-mail), com expiração de 30 dias
     if (lembrar) setCookie('nexo_lembrar_email', email, 30);
@@ -332,7 +349,7 @@ function viewRegistro() {
     </div>
   `);
 
-  $('#form-registro').on('submit', function (e) {
+  $('#form-registro').on('submit', async function (e) {
     e.preventDefault();
     const nome  = $('#reg-nome').val().trim();
     const email = $('#reg-email').val().trim().toLowerCase();
@@ -357,7 +374,7 @@ function viewRegistro() {
     const novo = {
       id: Date.now(),
       nome, email,
-      senha: btoa(senha),
+      senha: await hashSenha(senha),
       role,
       criadoEm: new Date().toISOString()
     };
