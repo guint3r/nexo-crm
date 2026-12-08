@@ -134,6 +134,16 @@ function renderMenu() {
   const sessao = getSessao();
   const $menu = $('#nx-menu').empty();
 
+  // Botão de tema (aparece logado ou não)
+  const escuro = getCookie('nexo_tema') === 'escuro';
+  $menu.append(`
+    <li class="nav-item">
+      <button type="button" class="nav-link" id="btn-tema"
+              aria-label="${escuro ? 'Usar tema claro' : 'Usar tema escuro'}" title="${escuro ? 'Tema claro' : 'Tema escuro'}">
+        <i class="bi ${escuro ? 'bi-sun' : 'bi-moon-stars'}"></i>
+      </button>
+    </li>`);
+
   if (sessao) {
     const painel = sessao.role === 'admin' ? '#/admin' : '#/dashboard';
     $menu.append(`
@@ -560,8 +570,10 @@ function iniciarContadorSessao() {
 
 /* ------------------------------ Preferência de tema (cookie) ---------------------- */
 function aplicarTemaSalvo() {
-  const tema = getCookie('nexo_tema') || 'claro';
+  const tema = getCookie('nexo_tema') === 'escuro' ? 'escuro' : 'claro';
   document.documentElement.setAttribute('data-tema', tema);
+  // Bootstrap 5.3 tem tema escuro nativo: deixa inputs, tabelas etc. no mesmo tom
+  document.documentElement.setAttribute('data-bs-theme', tema === 'escuro' ? 'dark' : 'light');
 }
 
 /* ================================ EVENTOS GLOBAIS ========================= */
@@ -578,6 +590,12 @@ $(document)
     // chama o roteador na mão pra redesenhar o menu deslogado.
     if (window.location.hash === '#/') roteador();
     else navegar('#/');
+  })
+  .on('click', '#btn-tema', function () {
+    const novo = getCookie('nexo_tema') === 'escuro' ? 'claro' : 'escuro';
+    setCookie('nexo_tema', novo, 365); // preferência não sensível: cookie de 1 ano
+    aplicarTemaSalvo();
+    renderMenu(); // troca o ícone lua/sol
   })
   .on('submit', '#nx-newsletter', function (e) {
     e.preventDefault();
