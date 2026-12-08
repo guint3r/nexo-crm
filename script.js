@@ -574,7 +574,10 @@ $(document)
     e.preventDefault();
     encerrarSessao();
     mostrarToast('Você saiu da sua conta.', true);
-    navegar('#/');
+    // Se já está na home, o hash não muda e o hashchange não dispara:
+    // chama o roteador na mão pra redesenhar o menu deslogado.
+    if (window.location.hash === '#/') roteador();
+    else navegar('#/');
   })
   .on('submit', '#nx-newsletter', function (e) {
     e.preventDefault();
