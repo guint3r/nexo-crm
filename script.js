@@ -277,6 +277,7 @@ function viewLogin() {
     const email = $('#login-email').val().trim().toLowerCase();
     const senha = $('#login-senha').val();
     const lembrar = $('#login-lembrar').is(':checked');
+    if (!email || !senha) { mostrarToast('Preencha e-mail e senha.'); return; }
 
     const usuario = getUsers().find(u => u.email === email && u.senha === btoa(senha));
     if (!usuario) {
@@ -331,6 +332,12 @@ function viewRegistro() {
     // Não existe mais opção de se cadastrar como administrador por aqui —
     // os logins de admin são pré-criados no localStorage (ver seedDatabase).
     const role  = 'cliente';
+
+    // O form usa "novalidate" (pra mostrar as mensagens no toast), então a
+    // validação precisa ser feita aqui. Antes, nome/e-mail/senha vazios passavam.
+    if (nome.length < 3) { mostrarToast('Informe seu nome completo.'); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { mostrarToast('Informe um e-mail válido.'); return; }
+    if (senha.length < 6) { mostrarToast('A senha precisa ter pelo menos 6 caracteres.'); return; }
 
     const users = getUsers();
     if (users.some(u => u.email === email)) {
