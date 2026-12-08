@@ -473,7 +473,11 @@ function viewAdmin(sessao) {
   `);
 
   $('#tabela-usuarios').on('click', '.btn-remover', function () {
-    const id = Number($(this).closest('tr').data('id'));
+    const $linha = $(this).closest('tr');
+    const id = Number($linha.data('id'));
+    const nome = $linha.find('td').first().text();
+    // Exclusão não tem volta: pede confirmação antes (no celular é fácil tocar sem querer)
+    if (!confirm(`Remover o usuário "${nome}"? Essa ação não pode ser desfeita.`)) return;
     const restantes = getUsers().filter(u => u.id !== id);
     saveUsers(restantes);
     mostrarToast('Usuário removido.');
