@@ -47,6 +47,15 @@ function eraseCookie(nome) {
   document.cookie = `${nome}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;`;
 }
 
+/* --------------------- Escape de HTML (contra XSS) ----------------------- */
+// Tudo que vem do usuário (nome, e-mail, cookie, sessão) passa por aqui antes
+// de entrar num template HTML. Sem isso, um nome como <img onerror=...> vira código.
+function esc(texto) {
+  return String(texto ?? '').replace(/[&<>"']/g, c => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+  ));
+}
+
 /* --------------------------- "Banco de dados" ---------------------------- */
 function getUsers() {
   return JSON.parse(localStorage.getItem(DB_KEY) || '[]');
@@ -117,7 +126,7 @@ function renderMenu() {
     $menu.append(`
       <li class="nav-item"><a class="nav-link" href="${painel}" data-link>Painel</a></li>
       <li class="nav-item d-flex align-items-center">
-        <span class="nx-badge-role me-2">${sessao.role}</span>
+        <span class="nx-badge-role me-2">${esc(sessao.role)}</span>
       </li>
       <li class="nav-item"><a class="nav-link" href="#" id="btn-sair">Sair</a></li>
     `);
@@ -252,7 +261,7 @@ function viewLogin() {
         <form id="form-login" novalidate>
           <div class="mb-3">
             <label class="form-label small">E-mail</label>
-            <input type="email" class="form-control nx-input" id="login-email" value="${emailLembrado}" required>
+            <input type="email" class="form-control nx-input" id="login-email" value="${esc(emailLembrado)}" required>
           </div>
           <div class="mb-3">
             <label class="form-label small">Senha</label>
@@ -375,7 +384,7 @@ function viewDashboard(sessao) {
       <div class="nx-content">
         <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
           <div>
-            <h3 class="mb-0">Olá, ${sessao.nome} 👋</h3>
+            <h3 class="mb-0">Olá, ${esc(sessao.nome)} 👋</h3>
             <p class="nx-muted small mb-0">Este é o resumo da sua carteira hoje.</p>
           </div>
           <span class="nx-badge nx-badge--cliente">sessão expira em <span id="nx-contador">--:--</span></span>
@@ -445,10 +454,10 @@ function viewAdmin(sessao) {
               <thead><tr><th>Nome</th><th>E-mail</th><th>Perfil</th><th>Cadastro</th><th></th></tr></thead>
               <tbody id="tabela-usuarios">
                 ${users.map(u => `
-                  <tr data-id="${u.id}">
-                    <td>${u.nome}</td>
-                    <td>${u.email}</td>
-                    <td><span class="nx-badge nx-badge--${u.role === 'admin' ? 'admin' : 'cliente'}">${u.role}</span></td>
+                  <tr data-id="${esc(u.id)}">
+                    <td>${esc(u.nome)}</td>
+                    <td>${esc(u.email)}</td>
+                    <td><span class="nx-badge nx-badge--${u.role === 'admin' ? 'admin' : 'cliente'}">${esc(u.role)}</span></td>
                     <td class="nx-muted small">${new Date(u.criadoEm).toLocaleDateString('pt-BR')}</td>
                     <td class="text-end">
                       ${u.email !== sessao.email ? `<button class="btn btn-sm btn-outline-danger btn-remover" title="Remover"><i class="bi bi-trash"></i></button>` : `<span class="nx-muted small">você</span>`}
